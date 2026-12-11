@@ -1,5 +1,547 @@
 [
   {
+    "id": "AU-FILE-001",
+    "title": "Database File \u2014 Insecure File Permissions",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "AC-6",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "file_permissions",
+    "description": "",
+    "remediation": "Restrict file permissions: chmod 600 or 640 for the database file.",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-FILE-002",
+    "title": "SQLite Database \u2014 Cannot Open (Possibly Encrypted)",
+    "risk": "INFO",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "sqlite_analysis",
+    "description": "The SQLite database {fp.name} could not be opened: {exc}. This may indicate encryption (e.g. SQLCipher) or corruption.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-FILE-003",
+    "title": "SQLite Database \u2014 Schema Enumerated",
+    "risk": "INFO",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "sqlite_analysis",
+    "description": "SQLite database {fp.name} contains {len(tables)} table(s) with {schema['total_rows']} total row(s).",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-FILE-004",
+    "title": "SQLite Database \u2014 Sensitive Data Columns Detected",
+    "risk": "HIGH",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "SC-28",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "sqlite_analysis",
+    "description": "Tables with columns matching sensitive data patterns (passwords, tokens, PII) were found in {fp.name}: {details}. Data stored in SQLite files is unencrypted by default.",
+    "remediation": "Encrypt sensitive data at rest. Use SQLCipher or application-level encryption.",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-FILE-005",
+    "title": "SQLite \u2014 {label.replace('_', ' ').title()} Data Exposed in {st['table']}",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "SC-28",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "sqlite_analysis",
+    "description": "Table '{st['table']}' contains {len(hits)} instance(s) of {label.replace('_', ' ')} data in plaintext. Sample (redacted): {', '.join((s[:8] + '...' for s in sample))}.",
+    "remediation": "Encrypt or hash {label.replace('_', ' ')} data. Remove unnecessary data.",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-FILE-006",
+    "title": "SQLite Database \u2014 Triggers Present",
+    "risk": "LOW",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "sqlite_analysis",
+    "description": "The database contains {len(triggers)} trigger(s): {', '.join((t[0] for t in triggers))}. Review triggers for unintended side effects.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-FILE-007",
+    "title": "SQLite Database \u2014 WAL File Contains Uncommitted Data",
+    "risk": "LOW",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "sqlite_analysis",
+    "description": "A WAL file exists ({wal.name}, {wal.stat().st_size} bytes). It may contain recently written data including sensitive records.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-FILE-010",
+    "title": "SQL Dump \u2014 Plaintext Credentials in Database Statements",
+    "risk": "HIGH",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "IA-5",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "sqldump_analysis",
+    "description": "The SQL dump {fp.name} contains {len(creds)} CREATE USER / GRANT / ALTER USER statement(s) with plaintext passwords. Accounts (redacted): {detail}.",
+    "remediation": "Remove plaintext passwords from SQL dumps. Rotate exposed credentials.",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-FILE-011",
+    "title": "SQL Dump \u2014 Excessive GRANT ALL Privileges",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "AC-6",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "sqldump_analysis",
+    "description": "The SQL dump contains {len(ga)} GRANT ALL statement(s), violating least privilege.",
+    "remediation": "Replace GRANT ALL with specific privileges.",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-FILE-012",
+    "title": "SQL Dump \u2014 Sensitive Data in INSERT Statements",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "SC-28",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "sqldump_analysis",
+    "description": "INSERT statements targeting tables with sensitive columns found: {', '.join(uniq[:10])}. Total: {len(si)} statement(s).",
+    "remediation": "Sanitize SQL dumps. Mask sensitive column values in exports.",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-FILE-013",
+    "title": "SQL Dump \u2014 {label.replace('_', ' ').title()} Data Detected",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "SC-28",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "sqldump_analysis",
+    "description": "The SQL dump contains {len(hits)} instance(s) of {label.replace('_', ' ')} data in plaintext.",
+    "remediation": "Remove or encrypt {label.replace('_', ' ')} data in exports.",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-FILE-014",
+    "title": "SQL Dump \u2014 Database Type Identified: {', '.join(hints)}",
+    "risk": "INFO",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "sqldump_analysis",
+    "description": "The SQL dump appears to originate from {', '.join(hints)}. File size: {fp.stat().st_size // 1024} KB.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-FILE-020",
+    "title": "Redis RDB \u2014 Invalid or Corrupted File",
+    "risk": "INFO",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "redis_rdb_analysis",
+    "description": "The file {fp.name} does not have a valid Redis RDB header.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-FILE-021",
+    "title": "Redis RDB \u2014 Dump File Identified (RDB v{ver})",
+    "risk": "INFO",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "redis_rdb_analysis",
+    "description": "Redis RDB dump: {fp.name} (version {ver}, {sz // 1024} KB). Contains a snapshot of all Redis data at a point in time.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-FILE-022",
+    "title": "Redis RDB \u2014 {label.replace('_', ' ').title()} Data in Dump",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "SC-28",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "redis_rdb_analysis",
+    "description": "The Redis RDB dump contains {len(hits)} instance(s) of {label.replace('_', ' ')} data. Redis stores data unencrypted.",
+    "remediation": "Encrypt Redis RDB files at rest. Rotate exposed credentials.",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-FILE-030",
+    "title": "H2 Database File Identified",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "SI-2",
+    "sources": [
+      "auger"
+    ],
+    "cves": [
+      "CVE-2021-42392,CVE-2022-23221"
+    ],
+    "phase": "h2_analysis",
+    "description": "H2 database file: {fp.name} ({sz // 1024} KB). H2 databases have been associated with critical vulnerabilities including CVE-2021-42392 (JNDI injection/RCE) and CVE-2022-23221 (JDBC URL injection).",
+    "remediation": "Ensure H2 Console is not exposed. Update H2 to latest version.",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-FILE-031",
+    "title": "H2 Database \u2014 {label.replace('_', ' ').title()} Data Detected",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "SC-28",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "h2_analysis",
+    "description": "The H2 database contains {len(hits)} instance(s) of {label.replace('_', ' ')} data.",
+    "remediation": "Encrypt H2 database. Rotate exposed {label.replace('_', ' ')} data.",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-VDB-001",
+    "title": "Milvus Unauthenticated Access",
+    "risk": "HIGH",
+    "owasp": "A01:2021",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "AC-3",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "auth",
+    "description": "Milvus vector database is accessible without authentication. Collections enumerable: {len(collections) if isinstance(collections, list) else 'unknown'}. An attacker can read, modify, or delete vector embeddings and metadata.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-VDB-002",
+    "title": "Milvus Default/Weak Root Password",
+    "risk": "CRITICAL",
+    "owasp": "A07:2021",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "IA-5",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "auth",
+    "description": "Milvus accepts default credentials {user}/{'***' if pwd else '(empty)'}. The default root password 'Milvus' ships with every installation. An attacker with these credentials has full administrative control.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-VDB-003",
+    "title": "Qdrant API Unauthenticated Access",
+    "risk": "HIGH",
+    "owasp": "A01:2021",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "AC-3",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "auth",
+    "description": "Qdrant vector database REST API is accessible without an API key. Collections visible: {len(collections)}. An attacker can query, modify, or delete all stored vectors and payloads.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-VDB-004",
+    "title": "Qdrant Collection Data Exposure",
+    "risk": "MEDIUM",
+    "owasp": "A01:2021",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "AC-3",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "permissions",
+    "description": "All {len(names)} Qdrant collections are listable and readable. Collection names: {', '.join(names[:10])}. Stored vector embeddings may encode sensitive data from documents, user queries, or proprietary models.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-VDB-005",
+    "title": "Weaviate Anonymous Access Enabled",
+    "risk": "HIGH",
+    "owasp": "A01:2021",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "AC-3",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "auth",
+    "description": "Weaviate schema endpoint is accessible without authentication. Classes visible: {len(classes)}. Anonymous access allows reading and writing objects, vectors, and schema definitions without credentials.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-VDB-006",
+    "title": "Weaviate Backup API Exposed",
+    "risk": "MEDIUM",
+    "owasp": "A05:2021",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "CP-9",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "config",
+    "description": "Weaviate backup API endpoint is accessible without authentication. An attacker could create or restore backups to exfiltrate the entire database or overwrite it with attacker-controlled data.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-VDB-007",
+    "title": "ChromaDB Unauthenticated Access",
+    "risk": "HIGH",
+    "owasp": "A01:2021",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "AC-3",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "auth",
+    "description": "ChromaDB REST API is accessible without authentication. Collections visible: {count}. By default ChromaDB ships with no authentication. An attacker can read, add, update, or delete all collections and embeddings.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-VDB-008",
+    "title": "ChromaDB Collection Enumeration",
+    "risk": "MEDIUM",
+    "owasp": "A01:2021",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "AC-3",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "permissions",
+    "description": "All {len(names)} ChromaDB collections are enumerable. Collection names: {', '.join(names[:10])}. Stored embeddings may encode sensitive document content, user queries, or proprietary model outputs used in RAG pipelines.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-VDB-009",
+    "title": "pgvector Extension Publicly Accessible",
+    "risk": "MEDIUM",
+    "owasp": "A05:2021",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "AC-3",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "config",
+    "description": "The pgvector extension is installed on a network-accessible PostgreSQL instance. This enables vector similarity search (cosine, L2, inner product) on stored embeddings. If the database is reachable from untrusted networks, attackers could query vector data to reconstruct sensitive source documents.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "AU-VDB-010",
+    "title": "pgvector Embedding Data Exposure",
+    "risk": "MEDIUM",
+    "owasp": "A01:2021",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "AC-3",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "permissions",
+    "description": "Found {len(rows)} vector column(s) across PostgreSQL tables: {', '.join(tables[:10])}. These columns store embedding vectors that may encode sensitive data from documents, user inputs, or proprietary models. No column-level access control restricts who can SELECT these vectors.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
     "id": "DB-001",
     "title": "Cleartext Database Protocol (No TLS/SSL)",
     "risk": "HIGH",
@@ -9,7 +551,9 @@
     "pci_dss": "4.2.1",
     "hipaa": "164.312(e)(1)",
     "nist": "SC-8",
-    "sources": ["auger-tls"],
+    "sources": [
+      "auger-tls"
+    ],
     "cves": [],
     "phase": "network",
     "description": "The database is accepting connections without TLS/SSL encryption. All data transmitted between client and server, including credentials and query results, is exposed to network interception.",
@@ -27,8 +571,12 @@
     "pci_dss": "4.2.1",
     "hipaa": "164.312(e)(2)(ii)",
     "nist": "SC-8",
-    "sources": ["auger-tls"],
-    "cves": ["CVE-2014-3566"],
+    "sources": [
+      "auger-tls"
+    ],
+    "cves": [
+      "CVE-2014-3566"
+    ],
     "phase": "network",
     "description": "The database accepts connections using deprecated TLS 1.0 or TLS 1.1. These versions have known vulnerabilities including POODLE and BEAST attacks. PCI DSS explicitly prohibits TLS 1.0 and early TLS in cardholder data environments.",
     "remediation": "Disable TLS 1.0 and 1.1. Configure the database to accept only TLS 1.2 or higher. Update cipher suites to exclude RC4, 3DES, and export cipher suites.",
@@ -45,7 +593,9 @@
     "pci_dss": "4.2.1",
     "hipaa": "164.312(e)(1)",
     "nist": "IA-5",
-    "sources": ["auger-tls"],
+    "sources": [
+      "auger-tls"
+    ],
     "cves": [],
     "phase": "network",
     "description": "The database is using a self-signed or expired TLS certificate. Self-signed certificates cannot be verified against a trusted certificate authority, enabling man-in-the-middle attacks by clients configured to accept any certificate.",
@@ -63,7 +613,9 @@
     "pci_dss": "2.2.1",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-7",
-    "sources": ["auger-config"],
+    "sources": [
+      "auger-config"
+    ],
     "cves": [],
     "phase": "config",
     "description": "The database is configured to listen on all network interfaces (0.0.0.0). This unnecessarily exposes the database port on all network interfaces, including public-facing ones, significantly increasing the attack surface.",
@@ -81,7 +633,9 @@
     "pci_dss": "10.2.1",
     "hipaa": "164.312(b)",
     "nist": "AU-2",
-    "sources": ["auger-logging"],
+    "sources": [
+      "auger-logging"
+    ],
     "cves": [],
     "phase": "logging",
     "description": "Database audit logging is disabled or not configured. Without audit logging, there is no record of database access, query execution, privilege changes, or schema modifications. This prevents detection of unauthorized access, data exfiltration, or insider threats.",
@@ -99,7 +653,9 @@
     "pci_dss": "2.2.2",
     "hipaa": "164.312(d)",
     "nist": "IA-5",
-    "sources": ["auger-auth"],
+    "sources": [
+      "auger-auth"
+    ],
     "cves": [],
     "phase": "auth",
     "description": "The database is accessible using well-known default credentials. Default credentials are widely documented and the first credentials attempted in automated attacks. Successful authentication with default credentials grants an attacker immediate access to all data accessible by that account.",
@@ -117,7 +673,9 @@
     "pci_dss": "8.2.1",
     "hipaa": "164.312(d)",
     "nist": "IA-2",
-    "sources": ["auger-auth"],
+    "sources": [
+      "auger-auth"
+    ],
     "cves": [],
     "phase": "auth",
     "description": "The database accepts connections without requiring authentication. Any client with network access to the database port can connect and access data without providing credentials.",
@@ -135,7 +693,9 @@
     "pci_dss": "2.2.1",
     "hipaa": "164.312(a)(2)(i)",
     "nist": "CM-6",
-    "sources": ["auger-config"],
+    "sources": [
+      "auger-config"
+    ],
     "cves": [],
     "phase": "config",
     "description": "The database service process is running under a root or administrator account. If the database is compromised, an attacker would gain full operating system access, enabling lateral movement, privilege escalation, and complete system compromise.",
@@ -153,7 +713,9 @@
     "pci_dss": "6.3.3",
     "hipaa": "164.312(a)(2)(i)",
     "nist": "SI-2",
-    "sources": ["auger-version"],
+    "sources": [
+      "auger-version"
+    ],
     "cves": [],
     "phase": "version",
     "description": "The database is running an end-of-life (EOL) version that no longer receives security patches from the vendor. Vulnerabilities discovered after the EOL date will never be patched, leaving the database permanently vulnerable.",
@@ -171,7 +733,9 @@
     "pci_dss": "6.3.3",
     "hipaa": "164.312(a)(2)(i)",
     "nist": "SI-2",
-    "sources": ["auger-version"],
+    "sources": [
+      "auger-version"
+    ],
     "cves": [],
     "phase": "version",
     "description": "The installed database version contains one or more published CVEs. The exact risk depends on the specific CVEs identified.",
@@ -189,11 +753,13 @@
     "pci_dss": "7.2.1",
     "hipaa": "164.312(a)(1)",
     "nist": "AC-6",
-    "sources": ["auger-permissions"],
+    "sources": [
+      "auger-permissions"
+    ],
     "cves": [],
     "phase": "permissions",
     "description": "One or more database user accounts have been granted privileges beyond what is required for their function (violation of the principle of least privilege). Overprivileged accounts increase the blast radius of a compromised account.",
-    "remediation": "Audit all user accounts and their privileges. Remove all unnecessary grants. Implement role-based access control (RBAC) and assign users to minimal-privilege roles. Application accounts should have DML (SELECT, INSERT, UPDATE, DELETE) on specific required tables only — never DDL or admin privileges.",
+    "remediation": "Audit all user accounts and their privileges. Remove all unnecessary grants. Implement role-based access control (RBAC) and assign users to minimal-privilege roles. Application accounts should have DML (SELECT, INSERT, UPDATE, DELETE) on specific required tables only \u2014 never DDL or admin privileges.",
     "validation_required": false,
     "validation_notes": ""
   },
@@ -207,7 +773,9 @@
     "pci_dss": "8.2.6",
     "hipaa": "164.312(a)(2)(i)",
     "nist": "AC-2",
-    "sources": ["auger-accounts"],
+    "sources": [
+      "auger-accounts"
+    ],
     "cves": [],
     "phase": "accounts",
     "description": "One or more database user accounts have not been used for an extended period (>90 days). Dormant accounts represent an attack surface: if compromised, they may go unnoticed longer than active accounts, and their passwords may not be rotated.",
@@ -225,7 +793,9 @@
     "pci_dss": "8.3.6",
     "hipaa": "164.312(d)",
     "nist": "IA-5",
-    "sources": ["auger-config"],
+    "sources": [
+      "auger-config"
+    ],
     "cves": [],
     "phase": "config",
     "description": "The database does not enforce a password complexity, length, or history policy. Without a password policy, users can set trivially weak passwords that are easily brute-forced.",
@@ -243,7 +813,9 @@
     "pci_dss": "8.3.4",
     "hipaa": "164.312(d)",
     "nist": "AC-7",
-    "sources": ["auger-config"],
+    "sources": [
+      "auger-config"
+    ],
     "cves": [],
     "phase": "config",
     "description": "No account lockout or rate-limiting policy is configured. Without lockout, an attacker can attempt unlimited password guesses against database accounts without consequence.",
@@ -261,7 +833,9 @@
     "pci_dss": "3.2.1",
     "hipaa": "164.514(b)",
     "nist": "SC-28",
-    "sources": ["auger-data"],
+    "sources": [
+      "auger-data"
+    ],
     "cves": [],
     "phase": "data",
     "description": "Column names matching patterns associated with sensitive data (PII, PHI, or payment card data) were identified. This finding indicates potential scope for data protection regulations and requires validation to confirm whether actual sensitive data is stored.",
@@ -279,7 +853,9 @@
     "pci_dss": "3.5.1",
     "hipaa": "164.312(a)(2)(iv)",
     "nist": "SC-28",
-    "sources": ["auger-crypto"],
+    "sources": [
+      "auger-crypto"
+    ],
     "cves": [],
     "phase": "crypto",
     "description": "Transparent Data Encryption (TDE) or equivalent at-rest encryption is not enabled. If physical storage media is stolen or a backup is exfiltrated, data is readable without additional decryption.",
@@ -297,7 +873,9 @@
     "pci_dss": "4.2.1",
     "hipaa": "164.312(e)(2)(ii)",
     "nist": "SC-8",
-    "sources": ["auger-tls"],
+    "sources": [
+      "auger-tls"
+    ],
     "cves": [],
     "phase": "network",
     "description": "The database TLS configuration accepts weak or deprecated cipher suites including RC4, DES, 3DES, export ciphers, or anonymous key exchange. These ciphers have known weaknesses that can be exploited to decrypt traffic.",
@@ -315,7 +893,9 @@
     "pci_dss": "6.2.4",
     "hipaa": "164.312(a)(1)",
     "nist": "SI-11",
-    "sources": ["auger-config"],
+    "sources": [
+      "auger-config"
+    ],
     "cves": [],
     "phase": "config",
     "description": "The database is configured to return verbose error messages that may reveal internal configuration details, version information, file paths, or query structure to clients. This information aids attackers in crafting targeted attacks.",
@@ -333,11 +913,73 @@
     "pci_dss": "6.2.4",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-7",
-    "sources": ["auger-config"],
+    "sources": [
+      "auger-config"
+    ],
     "cves": [],
     "phase": "config",
     "description": "A feature capable of executing operating system commands or arbitrary code is enabled. This includes features such as xp_cmdshell (MSSQL), UTL_FILE/UTL_HTTP (Oracle), UDFs calling shared libraries (MySQL), or eval/execute (JavaScript in document stores). If an attacker gains SQL access, they can immediately pivot to OS-level code execution.",
     "remediation": "Disable all features that allow database queries to execute operating system commands or load external code. These should never be enabled in production. If genuinely required, restrict execution to specific stored procedures callable only by administrator accounts, with all calls logged and alerted.",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-019-A",
+    "title": "MySQL InnoDB Redo Log NOT Encrypted",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "encryption",
+    "description": "innodb_redo_log_encrypt=OFF \u2014 redo logs contain decrypted page data and are not encrypted at rest.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-019-B",
+    "title": "MySQL InnoDB Undo Log NOT Encrypted",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "encryption",
+    "description": "innodb_undo_log_encrypt=OFF \u2014 undo logs are not encrypted at rest.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-019-C",
+    "title": "MySQL Binary Log NOT Encrypted",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "encryption",
+    "description": "binlog_encryption=OFF \u2014 binary logs (and relay logs) are unencrypted.",
+    "remediation": "",
     "validation_required": false,
     "validation_notes": ""
   },
@@ -351,13 +993,155 @@
     "pci_dss": "8.6.1",
     "hipaa": "164.312(a)(2)(i)",
     "nist": "AC-2",
-    "sources": ["auger-accounts"],
+    "sources": [
+      "auger-accounts"
+    ],
     "cves": [],
     "phase": "accounts",
     "description": "Multiple applications appear to be using the same database service account. Shared accounts prevent proper attribution of database activity, complicate least-privilege implementation, and mean that compromising one application exposes all applications sharing the account.",
     "remediation": "Create dedicated service accounts for each application with only the permissions that application requires. This enables granular audit trails, least-privilege enforcement, and limits blast radius when an application is compromised.",
     "validation_required": true,
     "validation_notes": "Review connection sources in audit logs or active sessions: SHOW PROCESSLIST (MySQL), SELECT * FROM pg_stat_activity (PostgreSQL), SELECT * FROM sys.dm_exec_sessions (MSSQL). Correlate application connections to source IPs to identify shared account usage."
+  },
+  {
+    "id": "DB-051",
+    "title": "Database: Oracle REMOTE_OS_AUTHENT Enabled",
+    "risk": "CRITICAL",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "config",
+    "description": "REMOTE_OS_AUTHENT=TRUE allows OS-level authentication bypass.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-052",
+    "title": "Database: Oracle UTL_FILE_DIR Wildcard \u2014 Arbitrary File Read/Write",
+    "risk": "HIGH",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "config",
+    "description": "UTL_FILE_DIR={row[0]} permits read/write of any OS file.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-053",
+    "title": "Database: Dangerous Oracle PUBLIC Execute Grants (UTL_FILE/DBMS_SQL etc.)",
+    "risk": "HIGH",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "permissions",
+    "description": "PUBLIC execute grants on privileged packages: {grants}",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-054",
+    "title": "Database: Oracle Unified Auditing Disabled",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "config",
+    "description": "AUDIT_TRAIL=NONE \u2014 no audit records are generated.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-055",
+    "title": "Database: Excessive Oracle System Privileges Granted to Non-SYS Accounts",
+    "risk": "HIGH",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "permissions",
+    "description": "High-privilege grants: {privs}",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-056",
+    "title": "Database: Oracle Accounts Using Weak 10g DES Password Hash",
+    "risk": "HIGH",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "auth",
+    "description": "Accounts still using MD5/DES 10g hash: {users}",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-057",
+    "title": "Database: Oracle Label Security (OLS) Not Enabled",
+    "risk": "LOW",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "config",
+    "description": "Oracle Label Security is not active \u2014 row-level access control unavailable.",
+    "remediation": "",
+    "validation_required": true,
+    "validation_notes": "OLS may be intentionally omitted; verify with DBA."
   },
   {
     "id": "DB-100",
@@ -369,7 +1153,9 @@
     "pci_dss": "8.2.1",
     "hipaa": "164.312(d)",
     "nist": "IA-2",
-    "sources": ["auger-mysql"],
+    "sources": [
+      "auger-mysql"
+    ],
     "cves": [],
     "phase": "accounts",
     "description": "One or more anonymous (blank username) user accounts exist in the MySQL user table. Anonymous accounts allow any client to connect to the database without credentials. Even if the anonymous account has limited permissions, its existence creates an unauthenticated access path.",
@@ -387,7 +1173,9 @@
     "pci_dss": "2.2.1",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-7",
-    "sources": ["auger-mysql"],
+    "sources": [
+      "auger-mysql"
+    ],
     "cves": [],
     "phase": "config",
     "description": "The MySQL 'test' database is present and accessible. The 'test' database is created by default during MySQL installation. Anonymous users often have access to this database, and it may be used to store temporary data or exploit MySQL features like SELECT INTO OUTFILE.",
@@ -405,8 +1193,12 @@
     "pci_dss": "6.2.4",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-7",
-    "sources": ["auger-mysql"],
-    "cves": ["CVE-2018-1000135"],
+    "sources": [
+      "auger-mysql"
+    ],
+    "cves": [
+      "CVE-2018-1000135"
+    ],
     "phase": "config",
     "description": "The MySQL global variable local_infile is enabled. This allows LOAD DATA LOCAL INFILE to read files from the client filesystem and send them to the server. A malicious MySQL server can abuse this to read arbitrary files from any connecting client. Attackers who can man-in-the-middle a MySQL connection can abuse this to exfiltrate client-side sensitive files.",
     "remediation": "Disable local_infile: SET GLOBAL local_infile = OFF; Persist in my.cnf: [mysqld] local_infile=0. Also configure connecting clients with --ssl-mode=REQUIRED and --local-infile=0 to protect against malicious server attacks.",
@@ -423,7 +1215,9 @@
     "pci_dss": "6.2.4",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-7",
-    "sources": ["auger-mysql"],
+    "sources": [
+      "auger-mysql"
+    ],
     "cves": [],
     "phase": "config",
     "description": "The MySQL secure_file_priv variable is empty or not configured, allowing SELECT INTO OUTFILE and LOAD DATA INFILE to read and write files from any location accessible by the MySQL service account. This can be used to read sensitive files or write web shells.",
@@ -441,7 +1235,9 @@
     "pci_dss": "8.2.1",
     "hipaa": "164.312(d)",
     "nist": "AC-6",
-    "sources": ["auger-mysql"],
+    "sources": [
+      "auger-mysql"
+    ],
     "cves": [],
     "phase": "accounts",
     "description": "The MySQL root account has a remote host wildcard (%) or specific remote host entry allowing remote connections. The root account has unrestricted access to all databases and MySQL system tables. Remote root access is a severe security risk.",
@@ -459,7 +1255,9 @@
     "pci_dss": "8.2.1",
     "hipaa": "164.312(d)",
     "nist": "AC-17",
-    "sources": ["auger-mysql"],
+    "sources": [
+      "auger-mysql"
+    ],
     "cves": [],
     "phase": "accounts",
     "description": "One or more MySQL user accounts have a host value of '%', allowing connections from any remote IP address. Combined with weak passwords or network exposure, wildcard host entries enable brute-force attacks from anywhere on the internet.",
@@ -477,7 +1275,9 @@
     "pci_dss": "8.3.6",
     "hipaa": "164.312(d)",
     "nist": "IA-5",
-    "sources": ["auger-mysql"],
+    "sources": [
+      "auger-mysql"
+    ],
     "cves": [],
     "phase": "config",
     "description": "The MySQL validate_password plugin (MySQL 5.7) or component (MySQL 8.0+) is not installed or is configured with insufficient policy strength. Without this, users can set trivially weak passwords.",
@@ -495,7 +1295,9 @@
     "pci_dss": "10.2.1",
     "hipaa": "164.312(b)",
     "nist": "AU-3",
-    "sources": ["auger-mysql"],
+    "sources": [
+      "auger-mysql"
+    ],
     "cves": [],
     "phase": "logging",
     "description": "The MySQL general query log is enabled. The general log records all statements sent to the server including queries containing passwords and sensitive data. In production environments this creates a sensitive data exposure risk and significant I/O overhead.",
@@ -513,7 +1315,9 @@
     "pci_dss": "6.2.4",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-7",
-    "sources": ["auger-mysql"],
+    "sources": [
+      "auger-mysql"
+    ],
     "cves": [],
     "phase": "config",
     "description": "MySQL symbolic link support is enabled (have_symlink = YES). MySQL can follow symlinks when accessing table files, potentially allowing an attacker with FILE privilege to access or replace files outside the MySQL data directory.",
@@ -531,7 +1335,9 @@
     "pci_dss": "7.2.1",
     "hipaa": "164.312(a)(1)",
     "nist": "AC-6",
-    "sources": ["auger-mysql"],
+    "sources": [
+      "auger-mysql"
+    ],
     "cves": [],
     "phase": "permissions",
     "description": "A MySQL account with REPLICATION SLAVE or REPLICATION CLIENT privileges has been granted additional privileges beyond what is required for replication. Replication accounts should be limited to only replication-related privileges.",
@@ -549,7 +1355,9 @@
     "pci_dss": "6.2.4",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-6",
-    "sources": ["auger-mysql"],
+    "sources": [
+      "auger-mysql"
+    ],
     "cves": [],
     "phase": "config",
     "description": "MySQL sql_mode does not include NO_BACKSLASH_ESCAPES or STRICT_ALL_TABLES. A permissive sql_mode allows invalid data to be silently truncated or coerced, and the absence of NO_BACKSLASH_ESCAPES can affect SQL injection protection in some application escaping implementations.",
@@ -567,7 +1375,9 @@
     "pci_dss": "8.2.1",
     "hipaa": "164.312(d)",
     "nist": "IA-2",
-    "sources": ["auger-postgresql"],
+    "sources": [
+      "auger-postgresql"
+    ],
     "cves": [],
     "phase": "auth",
     "description": "PostgreSQL pg_hba.conf contains one or more 'trust' authentication entries. Trust authentication allows any client matching the host/database pattern to connect without providing a password. This is a critical authentication bypass vulnerability.",
@@ -585,13 +1395,15 @@
     "pci_dss": "8.2.1",
     "hipaa": "164.312(d)",
     "nist": "AC-6",
-    "sources": ["auger-postgresql"],
+    "sources": [
+      "auger-postgresql"
+    ],
     "cves": [],
     "phase": "accounts",
     "description": "A PostgreSQL superuser account (has usesuper=true) is configured for remote access in pg_hba.conf. Superusers bypass all access controls. Remote superuser access dramatically increases the risk of full database compromise.",
     "remediation": "Restrict superuser connections to local sockets in pg_hba.conf. Create named role accounts for DBA tasks without the SUPERUSER attribute. For remote DBA work, use SSH tunneling to connect via local socket: ssh -L 5432:localhost:5432 dba@server, then psql -h localhost.",
-    "validation_required": false,
-    "validation_notes": ""
+    "validation_required": true,
+    "validation_notes": "Check pg_hba.conf: grep superuser /etc/postgresql/*/main/pg_hba.conf"
   },
   {
     "id": "DB-152",
@@ -603,8 +1415,12 @@
     "pci_dss": "6.2.4",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-7",
-    "sources": ["auger-postgresql"],
-    "cves": ["CVE-2019-9193"],
+    "sources": [
+      "auger-postgresql"
+    ],
+    "cves": [
+      "CVE-2019-9193"
+    ],
     "phase": "config",
     "description": "The PostgreSQL superuser can execute: COPY ... FROM PROGRAM 'command', which executes arbitrary OS commands as the postgres service user. If an attacker gains superuser access, this provides immediate OS code execution. All pg_read_server_files / pg_write_server_files roles also have file I/O.",
     "remediation": "Restrict pg_execute_server_program, pg_read_server_files, and pg_write_server_files membership to only accounts that absolutely require it. Ensure no application service accounts hold superuser. Monitor/alert on COPY FROM PROGRAM usage in audit logs.",
@@ -621,7 +1437,9 @@
     "pci_dss": "7.2.1",
     "hipaa": "164.312(a)(1)",
     "nist": "AC-3",
-    "sources": ["auger-postgresql"],
+    "sources": [
+      "auger-postgresql"
+    ],
     "cves": [],
     "phase": "permissions",
     "description": "Tables that appear to contain sensitive data do not have Row-Level Security (RLS) enabled. Without RLS, any user with SELECT privilege on a table can read all rows, including rows belonging to other users or tenants. RLS is a critical control for multi-tenant applications and PII/PHI data stores.",
@@ -639,7 +1457,9 @@
     "pci_dss": "8.3.2",
     "hipaa": "164.312(d)",
     "nist": "IA-5",
-    "sources": ["auger-postgresql"],
+    "sources": [
+      "auger-postgresql"
+    ],
     "cves": [],
     "phase": "config",
     "description": "PostgreSQL password_encryption is set to 'md5'. MD5 is a weak password hashing algorithm vulnerable to rainbow table and brute-force attacks. PostgreSQL 10+ supports SCRAM-SHA-256 which is significantly more secure.",
@@ -657,8 +1477,12 @@
     "pci_dss": "7.2.1",
     "hipaa": "164.312(a)(1)",
     "nist": "AC-6",
-    "sources": ["auger-postgresql"],
-    "cves": ["CVE-2018-1058"],
+    "sources": [
+      "auger-postgresql"
+    ],
+    "cves": [
+      "CVE-2018-1058"
+    ],
     "phase": "permissions",
     "description": "The PostgreSQL public schema has CREATE privilege granted to PUBLIC (all users). This allows any database user to create objects in the public schema, enabling privilege escalation via search_path manipulation (CVE-2018-1058). An attacker can create a function with the same name as a built-in, causing it to be called in trusted contexts.",
     "remediation": "Revoke CREATE on the public schema from PUBLIC: REVOKE CREATE ON SCHEMA public FROM PUBLIC; Set a safe default search_path: ALTER DATABASE <dbname> SET search_path = '$user'; Ensure application service accounts use dedicated schemas rather than the public schema.",
@@ -675,7 +1499,9 @@
     "pci_dss": "10.2.1",
     "hipaa": "164.312(b)",
     "nist": "AU-2",
-    "sources": ["auger-postgresql"],
+    "sources": [
+      "auger-postgresql"
+    ],
     "cves": [],
     "phase": "logging",
     "description": "PostgreSQL is not configured to log connection attempts, disconnections, or failed authentication. Without connection logging, there is no record of who connected to the database, when, and from where, preventing detection of unauthorized access.",
@@ -693,7 +1519,9 @@
     "pci_dss": "6.2.4",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-7",
-    "sources": ["auger-postgresql"],
+    "sources": [
+      "auger-postgresql"
+    ],
     "cves": [],
     "phase": "config",
     "description": "One or more potentially dangerous PostgreSQL extensions are installed that provide file system access, network access, or OS command execution capabilities: dblink, postgres_fdw, pg_read_file, plsh, plpython, plperl. If an attacker gains database access, these extensions can be used to further compromise the system.",
@@ -711,7 +1539,9 @@
     "pci_dss": "6.2.4",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-7",
-    "sources": ["auger-mssql"],
+    "sources": [
+      "auger-mssql"
+    ],
     "cves": [],
     "phase": "config",
     "description": "The SQL Server xp_cmdshell extended stored procedure is enabled. xp_cmdshell spawns a Windows command shell and passes a string for execution, returning any output as rows of text. Any SQL user with EXECUTE permission on xp_cmdshell can run arbitrary OS commands as the SQL Server service account.",
@@ -729,7 +1559,9 @@
     "pci_dss": "8.2.1",
     "hipaa": "164.312(d)",
     "nist": "IA-2",
-    "sources": ["auger-mssql"],
+    "sources": [
+      "auger-mssql"
+    ],
     "cves": [],
     "phase": "accounts",
     "description": "The SQL Server 'sa' (System Administrator) built-in account is enabled. The 'sa' account is the most well-known SQL Server account and is targeted by automated attacks. It has unrestricted sysadmin access to all SQL Server instances.",
@@ -747,7 +1579,9 @@
     "pci_dss": "6.2.4",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-7",
-    "sources": ["auger-mssql"],
+    "sources": [
+      "auger-mssql"
+    ],
     "cves": [],
     "phase": "config",
     "description": "SQL Server Common Language Runtime (CLR) integration is enabled. CLR allows .NET assemblies to run inside SQL Server. UNSAFE assemblies can call arbitrary .NET code including OS APIs, networking, and file system operations. Attackers with sysadmin can load malicious CLR assemblies for persistence and code execution.",
@@ -765,7 +1599,9 @@
     "pci_dss": "6.2.4",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-7",
-    "sources": ["auger-mssql"],
+    "sources": [
+      "auger-mssql"
+    ],
     "cves": [],
     "phase": "config",
     "description": "OLE Automation Procedures (sp_OACreate, sp_OAMethod, etc.) are enabled. These allow instantiation of COM/OLE objects from T-SQL, enabling file system access, network operations, and arbitrary code execution. Combined with sysadmin access, these procedures provide OS-level code execution.",
@@ -783,7 +1619,9 @@
     "pci_dss": "7.2.1",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-7",
-    "sources": ["auger-mssql"],
+    "sources": [
+      "auger-mssql"
+    ],
     "cves": [],
     "phase": "config",
     "description": "One or more SQL Server Linked Servers are configured. Linked Servers allow query execution on remote databases from T-SQL. If configured with stored credentials, compromising the SQL instance grants access to all linked servers. Linked servers are a common lateral movement vector.",
@@ -801,7 +1639,9 @@
     "pci_dss": "8.3.6",
     "hipaa": "164.312(d)",
     "nist": "IA-5",
-    "sources": ["auger-mssql"],
+    "sources": [
+      "auger-mssql"
+    ],
     "cves": [],
     "phase": "config",
     "description": "SQL Server is running in mixed-mode authentication (both Windows and SQL authentication), and one or more SQL logins are not subject to the Windows password policy (is_policy_checked = 0) or password expiration (is_expiration_checked = 0). These accounts can retain weak or non-expiring passwords indefinitely.",
@@ -819,7 +1659,9 @@
     "pci_dss": "7.2.1",
     "hipaa": "164.312(a)(1)",
     "nist": "AC-6",
-    "sources": ["auger-mssql"],
+    "sources": [
+      "auger-mssql"
+    ],
     "cves": [],
     "phase": "permissions",
     "description": "The BUILTIN\\Administrators Windows group is a member of the SQL Server sysadmin fixed server role. This means any local Windows administrator automatically has unrestricted sysadmin access to SQL Server. This is a critical privilege escalation path: any user with local admin becomes a SQL Server sysadmin.",
@@ -837,7 +1679,9 @@
     "pci_dss": "3.5.1",
     "hipaa": "164.312(a)(2)(iv)",
     "nist": "SC-28",
-    "sources": ["auger-mssql"],
+    "sources": [
+      "auger-mssql"
+    ],
     "cves": [],
     "phase": "crypto",
     "description": "Transparent Data Encryption (TDE) is not enabled on one or more databases. Without TDE, database files (MDF, LDF, NDF) and backups stored on disk are unencrypted. Physical media theft or unauthorized backup access would expose all data in plaintext.",
@@ -855,7 +1699,9 @@
     "pci_dss": "6.2.4",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-7",
-    "sources": ["auger-mssql"],
+    "sources": [
+      "auger-mssql"
+    ],
     "cves": [],
     "phase": "config",
     "description": "Ad Hoc Distributed Queries are enabled, allowing the use of OPENROWSET and OPENDATASOURCE to access remote data sources from T-SQL. An attacker with sufficient SQL privileges can use these to access remote SMB shares (NTLM hash capture) or OLE DB data sources.",
@@ -873,8 +1719,9 @@
     "pci_dss": "2.2.2",
     "hipaa": "164.312(d)",
     "nist": "IA-5",
-    "oracle_ols": null,
-    "sources": ["auger-oracle"],
+    "sources": [
+      "auger-oracle"
+    ],
     "cves": [],
     "phase": "auth",
     "description": "Oracle database accounts are using their default passwords as installed. Oracle installs dozens of pre-seeded accounts with well-known default passwords (SYS/change_on_install, SYSTEM/manager, SCOTT/tiger, HR/hr, etc.). These are the first credentials attempted by attackers and automated tools.",
@@ -892,8 +1739,9 @@
     "pci_dss": "7.2.1",
     "hipaa": "164.312(a)(1)",
     "nist": "AC-6",
-    "oracle_ols": null,
-    "sources": ["auger-oracle"],
+    "sources": [
+      "auger-oracle"
+    ],
     "cves": [],
     "phase": "permissions",
     "description": "The PUBLIC role has EXECUTE privilege on one or more potentially dangerous Oracle packages: UTL_FILE (file I/O), UTL_HTTP (network requests), UTL_TCP/UTL_SMTP (network), DBMS_JAVA (JVM code execution), UTL_INADDR (hostname resolution). Any database user inherits PUBLIC role privileges, so any authenticated user can use these packages.",
@@ -911,8 +1759,9 @@
     "pci_dss": "10.2.1",
     "hipaa": "164.312(b)",
     "nist": "AU-2",
-    "oracle_ols": null,
-    "sources": ["auger-oracle"],
+    "sources": [
+      "auger-oracle"
+    ],
     "cves": [],
     "phase": "logging",
     "description": "Oracle Unified Auditing is not enabled or not configured with comprehensive policies. Without unified auditing, privileged operations, schema changes, failed logins, and data access are not recorded in a tamper-evident audit trail.",
@@ -929,9 +1778,10 @@
     "iso_27001": "A.8.3",
     "pci_dss": "7.2.1",
     "hipaa": "164.312(a)(1)",
-    "oracle_ols": "OLS mandatory access control not applied",
     "nist": "AC-3",
-    "sources": ["auger-oracle"],
+    "sources": [
+      "auger-oracle"
+    ],
     "cves": [],
     "phase": "permissions",
     "description": "Oracle Label Security (OLS) is available but not configured. OLS provides mandatory access control (MAC) enabling row-level security based on sensitivity labels. For environments processing classified or highly sensitive data (government, healthcare, financial), OLS ensures that users can only access data at or below their security clearance level.",
@@ -948,9 +1798,10 @@
     "iso_27001": "A.8.5",
     "pci_dss": "8.3.9",
     "hipaa": "164.312(d)",
-    "oracle_ols": null,
     "nist": "IA-5",
-    "sources": ["auger-oracle"],
+    "sources": [
+      "auger-oracle"
+    ],
     "cves": [],
     "phase": "config",
     "description": "The Oracle DEFAULT user profile has PASSWORD_LIFE_TIME = UNLIMITED, allowing users on the default profile to retain the same password indefinitely. Without password expiry, compromised credentials may be used indefinitely without detection or rotation.",
@@ -967,9 +1818,10 @@
     "iso_27001": "A.8.2",
     "pci_dss": "7.2.1",
     "hipaa": "164.312(a)(1)",
-    "oracle_ols": null,
     "nist": "AC-6",
-    "sources": ["auger-oracle"],
+    "sources": [
+      "auger-oracle"
+    ],
     "cves": [],
     "phase": "config",
     "description": "Oracle O7_DICTIONARY_ACCESSIBILITY is set to TRUE, allowing users with ANY privilege (e.g., SELECT ANY TABLE) to access the data dictionary (sys-owned tables/views). This violates the principle of dictionary protection and can be used to bypass security policies.",
@@ -987,7 +1839,9 @@
     "pci_dss": "8.2.1",
     "hipaa": "164.312(d)",
     "nist": "IA-2",
-    "sources": ["auger-mongodb"],
+    "sources": [
+      "auger-mongodb"
+    ],
     "cves": [],
     "phase": "auth",
     "description": "MongoDB is running without authentication enabled (--noauth or security.authorization not set in mongod.conf). Any client with network access can connect and read/write all databases without credentials. This is the single most critical MongoDB misconfiguration and has led to numerous large-scale data breaches.",
@@ -1005,7 +1859,9 @@
     "pci_dss": "6.2.4",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-7",
-    "sources": ["auger-mongodb"],
+    "sources": [
+      "auger-mongodb"
+    ],
     "cves": [],
     "phase": "config",
     "description": "MongoDB is configured with server-side JavaScript execution enabled (security.javascriptEnabled = true). Server-side JavaScript via $where, mapReduce, $function, and group() can be exploited for NoSQL injection attacks if not properly sanitized, and consumes significant resources enabling DoS via complex JS execution.",
@@ -1023,11 +1879,13 @@
     "pci_dss": "4.2.1",
     "hipaa": "164.312(e)(1)",
     "nist": "SC-8",
-    "sources": ["auger-mongodb"],
+    "sources": [
+      "auger-mongodb"
+    ],
     "cves": [],
     "phase": "network",
     "description": "MongoDB is not configured with TLS/SSL encryption for client connections. All data, including authentication credentials and query results, is transmitted in cleartext.",
-    "remediation": "Configure TLS in mongod.conf: net: tls: mode: requireTLS certificateKeyFile: /etc/mongodb/server.pem CAFile: /etc/mongodb/ca.pem. For clients, require TLS: --tls --tlsCAFile ca.pem. Generate certificates from an internal CA or use Let's Encrypt. Do not use allowTLS or preferTLS in production — use requireTLS.",
+    "remediation": "Configure TLS in mongod.conf: net: tls: mode: requireTLS certificateKeyFile: /etc/mongodb/server.pem CAFile: /etc/mongodb/ca.pem. For clients, require TLS: --tls --tlsCAFile ca.pem. Generate certificates from an internal CA or use Let's Encrypt. Do not use allowTLS or preferTLS in production \u2014 use requireTLS.",
     "validation_required": false,
     "validation_notes": ""
   },
@@ -1041,7 +1899,9 @@
     "pci_dss": "7.2.1",
     "hipaa": "164.312(a)(1)",
     "nist": "AC-6",
-    "sources": ["auger-mongodb"],
+    "sources": [
+      "auger-mongodb"
+    ],
     "cves": [],
     "phase": "accounts",
     "description": "One or more MongoDB users have the 'root' or '__system' built-in role. The 'root' role combines the privileges of all other roles and provides full unrestricted access. The '__system' role is for internal MongoDB use only and grants the ability to take any action on any resource.",
@@ -1059,7 +1919,9 @@
     "pci_dss": "7.2.1",
     "hipaa": "164.312(a)(1)",
     "nist": "AC-3",
-    "sources": ["auger-mongodb"],
+    "sources": [
+      "auger-mongodb"
+    ],
     "cves": [],
     "phase": "permissions",
     "description": "Application-level user accounts have read access to the MongoDB oplog (operations log in the local database). The oplog contains a record of all write operations including the full data before and after each change. Reading the oplog enables data exfiltration of all historical writes.",
@@ -1077,7 +1939,9 @@
     "pci_dss": "8.2.1",
     "hipaa": "164.312(d)",
     "nist": "IA-2",
-    "sources": ["auger-redis"],
+    "sources": [
+      "auger-redis"
+    ],
     "cves": [],
     "phase": "auth",
     "description": "Redis is running without a password (requirepass is not configured). Any client with network access to the Redis port can execute any Redis command including FLUSHALL (delete all data), CONFIG (modify server configuration), SLAVEOF (initiate replication to attacker-controlled server), and DEBUG SLEEP (DoS).",
@@ -1095,11 +1959,13 @@
     "pci_dss": "8.2.1",
     "hipaa": "164.312(d)",
     "nist": "CM-7",
-    "sources": ["auger-redis"],
+    "sources": [
+      "auger-redis"
+    ],
     "cves": [],
     "phase": "config",
     "description": "Redis protected-mode is disabled. Protected mode is a security layer that rejects connections from external addresses when no authentication is configured and Redis is not bound to specific interfaces. Disabling it removes this safety net.",
-    "remediation": "Enable protected mode: CONFIG SET protected-mode yes. Persist in redis.conf: protected-mode yes. This is the default setting — only disable if you have both authentication AND interface binding configured. Also bind Redis to specific interfaces: bind 127.0.0.1 <internal_ip>.",
+    "remediation": "Enable protected mode: CONFIG SET protected-mode yes. Persist in redis.conf: protected-mode yes. This is the default setting \u2014 only disable if you have both authentication AND interface binding configured. Also bind Redis to specific interfaces: bind 127.0.0.1 <internal_ip>.",
     "validation_required": false,
     "validation_notes": ""
   },
@@ -1113,7 +1979,9 @@
     "pci_dss": "6.2.4",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-7",
-    "sources": ["auger-redis"],
+    "sources": [
+      "auger-redis"
+    ],
     "cves": [],
     "phase": "config",
     "description": "Dangerous Redis commands (FLUSHALL, FLUSHDB, CONFIG, DEBUG, SLAVEOF, REPLICAOF) are not disabled or renamed. An attacker with Redis access can: delete all data (FLUSHALL), reconfigure Redis to write to arbitrary files (CONFIG SET dir / CONFIG SET dbfilename), or initiate replication to an attacker-controlled server for data exfiltration.",
@@ -1131,7 +1999,9 @@
     "pci_dss": "6.2.4",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-7",
-    "sources": ["auger-redis"],
+    "sources": [
+      "auger-redis"
+    ],
     "cves": [],
     "phase": "permissions",
     "description": "The Redis CONFIG command is accessible and can be used to change server configuration at runtime including: the data directory (dir) and RDB filename, enabling replication to an attacker server, and disabling authentication. CONFIG SET dir and CONFIG SET dbfilename have been used to write SSH authorized_keys files and crontabs.",
@@ -1149,7 +2019,9 @@
     "pci_dss": "8.2.1",
     "hipaa": "164.312(d)",
     "nist": "IA-2",
-    "sources": ["auger-cassandra"],
+    "sources": [
+      "auger-cassandra"
+    ],
     "cves": [],
     "phase": "auth",
     "description": "Cassandra is configured with AllowAllAuthenticator, which means authentication is completely disabled. Any client connecting to the CQL port can execute any query on any keyspace without credentials.",
@@ -1167,7 +2039,9 @@
     "pci_dss": "2.2.2",
     "hipaa": "164.312(d)",
     "nist": "IA-5",
-    "sources": ["auger-cassandra"],
+    "sources": [
+      "auger-cassandra"
+    ],
     "cves": [],
     "phase": "auth",
     "description": "Cassandra is using the default superuser credentials (cassandra/cassandra). These credentials are well-known and the first attempted by attackers. The cassandra superuser has full access to all keyspaces and the ability to create/modify users.",
@@ -1185,7 +2059,9 @@
     "pci_dss": "4.2.1",
     "hipaa": "164.312(e)(1)",
     "nist": "SC-8",
-    "sources": ["auger-cassandra"],
+    "sources": [
+      "auger-cassandra"
+    ],
     "cves": [],
     "phase": "network",
     "description": "Cassandra client_encryption_options.enabled is set to false. All CQL traffic between clients and Cassandra nodes is transmitted in cleartext, including authentication credentials.",
@@ -1203,13 +2079,175 @@
     "pci_dss": "8.2.1",
     "hipaa": "164.312(d)",
     "nist": "IA-2",
-    "sources": ["auger-cassandra"],
+    "sources": [
+      "auger-cassandra"
+    ],
     "cves": [],
     "phase": "auth",
     "description": "Cassandra JMX remote access is enabled without authentication (LOCAL_JMX=no in cassandra-env.sh but JMX_AUTH or JMX_PASSWORD not configured). JMX provides full management access including schema modifications, compaction control, and the ability to expose all Cassandra internals.",
     "remediation": "Enable JMX authentication in cassandra-env.sh: com.sun.jndi.rmi.object.trustURLCodebase=false, JVM_OPTS=\"$JVM_OPTS -Dcom.sun.jmx.remote.authenticate=true -Dcom.sun.jmx.remote.password.file=/etc/cassandra/jmxremote.password\". Or restrict JMX to localhost: LOCAL_JMX=yes. For Cassandra 4.0+, use the integrated JMX auth.",
     "validation_required": false,
     "validation_notes": ""
+  },
+  {
+    "id": "DB-420",
+    "title": "Database: InfluxDB 2.x Initial Setup Not Completed",
+    "risk": "CRITICAL",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "auth",
+    "description": "InfluxDB setup endpoint indicates initial admin setup has not been completed.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-421",
+    "title": "Authentication Bypass: InfluxDB 2.x Buckets Exposed Without Authentication",
+    "risk": "HIGH",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "permissions",
+    "description": "Bucket listing accessible without token: {buckets[:10]}",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-430",
+    "title": "Authentication Bypass: Neo4j Authentication Disabled (dbms.security.auth_enabled=false)",
+    "risk": "CRITICAL",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "auth",
+    "description": "dbms.security.auth_enabled=false \u2014 all connections are unauthenticated.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-431",
+    "title": "Neo4j Cluster Mode Detected \u2014 Verify Firewall Isolation",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "config",
+    "description": "Neo4j running in cluster mode ({config.get('dbms.mode')}); cluster discovery ports may be exposed.",
+    "remediation": "",
+    "validation_required": true,
+    "validation_notes": "Confirm cluster ports 5000/6000/7000 are firewalled."
+  },
+  {
+    "id": "DB-432",
+    "title": "Database: Neo4j Dangerous Procedure Publicly Accessible: {name}",
+    "risk": "HIGH",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "permissions",
+    "description": "Procedure '{name}' callable by PUBLIC role \u2014 may allow code execution or privilege escalation.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-440",
+    "title": "Database: Memcached No Authentication (SASL Not Supported)",
+    "risk": "CRITICAL",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "auth",
+    "description": "Memcached instance accessible without any authentication.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-441",
+    "title": "Database: Memcached Runtime Statistics Accessible Without Authentication",
+    "risk": "HIGH",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "config",
+    "description": "STATS command reveals process ID, memory usage, connection counts.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-442",
+    "title": "Database: Memcached Cached Data Keys Enumerable Without Authentication",
+    "risk": "HIGH",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "data",
+    "description": "Sample cached keys: {key_names[:5]}",
+    "remediation": "",
+    "validation_required": true,
+    "validation_notes": "Review key names for PII/session tokens/API keys."
   },
   {
     "id": "DB-450",
@@ -1221,7 +2259,9 @@
     "pci_dss": "8.2.1",
     "hipaa": "164.312(d)",
     "nist": "IA-2",
-    "sources": ["auger-elasticsearch"],
+    "sources": [
+      "auger-elasticsearch"
+    ],
     "cves": [],
     "phase": "auth",
     "description": "Elasticsearch X-Pack security features are disabled (xpack.security.enabled: false). Without security enabled, there is no authentication, no authorization, and no TLS. Any client with network access to port 9200 can read all indices, modify data, take snapshots, and access cluster metadata.",
@@ -1239,7 +2279,9 @@
     "pci_dss": "6.2.4",
     "hipaa": "164.312(a)(1)",
     "nist": "SI-12",
-    "sources": ["auger-elasticsearch"],
+    "sources": [
+      "auger-elasticsearch"
+    ],
     "cves": [],
     "phase": "config",
     "description": "The Elasticsearch cluster exposes sensitive information without authentication including: cluster name, node names, version, installed plugins, JVM settings, and index names. This information assists attackers in fingerprinting the deployment and identifying applicable CVEs.",
@@ -1257,7 +2299,9 @@
     "pci_dss": "7.2.1",
     "hipaa": "164.312(a)(1)",
     "nist": "AC-6",
-    "sources": ["auger-elasticsearch"],
+    "sources": [
+      "auger-elasticsearch"
+    ],
     "cves": [],
     "phase": "permissions",
     "description": "Elasticsearch snapshot/restore privileges are not properly restricted. Any authenticated user with manage_snapshots or cluster:admin/snapshot/get cluster privileges can create and restore snapshots. Snapshots enable bulk data exfiltration of all index contents to an attacker-controlled repository.",
@@ -1275,7 +2319,9 @@
     "pci_dss": "8.2.1",
     "hipaa": "164.312(d)",
     "nist": "IA-2",
-    "sources": ["auger-couchdb"],
+    "sources": [
+      "auger-couchdb"
+    ],
     "cves": [],
     "phase": "auth",
     "description": "CouchDB is running in 'Admin Party' mode with no admin account configured. In this mode, everyone has admin access. Anyone with network access to the CouchDB port can create databases, read all data, delete databases, and create admin accounts.",
@@ -1293,7 +2339,9 @@
     "pci_dss": "8.2.1",
     "hipaa": "164.312(d)",
     "nist": "IA-2",
-    "sources": ["auger-influxdb"],
+    "sources": [
+      "auger-influxdb"
+    ],
     "cves": [],
     "phase": "auth",
     "description": "InfluxDB authentication is disabled (auth-enabled=false in influxdb.conf). Any client with network access can query all time-series data, write arbitrary data points, drop measurements, and drop databases without credentials.",
@@ -1311,7 +2359,9 @@
     "pci_dss": "2.2.2",
     "hipaa": "164.312(d)",
     "nist": "IA-5",
-    "sources": ["auger-neo4j"],
+    "sources": [
+      "auger-neo4j"
+    ],
     "cves": [],
     "phase": "auth",
     "description": "Neo4j is accessible using default credentials (neo4j/neo4j). The default credentials are well-known and provide admin access to the graph database including all node/relationship data and the ability to execute Cypher queries and procedures.",
@@ -1329,7 +2379,9 @@
     "pci_dss": "6.2.4",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-7",
-    "sources": ["auger-neo4j"],
+    "sources": [
+      "auger-neo4j"
+    ],
     "cves": [],
     "phase": "config",
     "description": "Neo4j APOC (Awesome Procedures on Cypher) library is installed with unrestricted access to system procedures including apoc.load.url (HTTP requests), apoc.load.jdbc (external DB connections), apoc.periodic.submit (background task execution), and file I/O procedures. If an attacker can execute Cypher queries, they can use APOC for SSRF, data exfiltration, and potentially OS access.",
@@ -1347,7 +2399,9 @@
     "pci_dss": "8.2.1",
     "hipaa": "164.312(d)",
     "nist": "IA-2",
-    "sources": ["auger-memcached"],
+    "sources": [
+      "auger-memcached"
+    ],
     "cves": [],
     "phase": "auth",
     "description": "Memcached is running without SASL authentication (the default). Any client with network access to the Memcached port can read, write, and delete any cached key-value pair. This is particularly dangerous as Memcached often caches session tokens, user data, and application secrets.",
@@ -1365,11 +2419,675 @@
     "pci_dss": "2.2.1",
     "hipaa": "164.312(a)(1)",
     "nist": "CM-7",
-    "sources": ["auger-memcached"],
-    "cves": ["CVE-2018-1000115"],
+    "sources": [
+      "auger-memcached"
+    ],
+    "cves": [
+      "CVE-2018-1000115"
+    ],
     "phase": "network",
     "description": "Memcached is accessible from external network addresses. Publicly accessible Memcached instances (UDP port 11211) have been weaponized for massive DDoS amplification attacks achieving amplification factors of up to 51,000x (CVE-2018-1000115). Any cached data is also readable by anyone on the internet.",
-    "remediation": "Immediately restrict Memcached to localhost: -l 127.0.0.1 in startup configuration. Disable UDP: -U 0. Apply firewall rules blocking port 11211 from internet. This is a critical operational risk beyond just security — internet-exposed Memcached has been used in record-breaking DDoS attacks.",
+    "remediation": "Immediately restrict Memcached to localhost: -l 127.0.0.1 in startup configuration. Disable UDP: -U 0. Apply firewall rules blocking port 11211 from internet. This is a critical operational risk beyond just security \u2014 internet-exposed Memcached has been used in record-breaking DDoS attacks.",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-DDB-000",
+    "title": "DynamoDB ListTables failed",
+    "risk": "INFO",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "inventory",
+    "description": "Could not enumerate tables: {exc}",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-DDB-001",
+    "title": "DynamoDB tables in region {self.region}: {len(tables)}",
+    "risk": "INFO",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "inventory",
+    "description": "Discovered {len(tables)} tables: {tables[:10]}{'\u2026' if len(tables) > 10 else ''}",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-DDB-010",
+    "title": "DynamoDB Table {t}: Encryption-at-rest not enabled",
+    "risk": "HIGH",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "encryption",
+    "description": "Encryption-at-rest is disabled. AWS owns the encryption key \u2014 fine for non-sensitive \u2014 but for regulated data, enable AWS-KMS-CMK so the org controls key rotation.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-DDB-011",
+    "title": "DynamoDB Table {t}: SSE enabled but using AWS-managed key",
+    "risk": "LOW",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "encryption",
+    "description": "SSE is enabled but the key is AWS-owned (default). For sensitive workloads, use a customer-managed KMS key to control key policy and rotation.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-DDB-020",
+    "title": "DynamoDB Table {t}: Point-in-Time Recovery disabled",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "backup",
+    "description": "PITR allows restore to any second in the last 35 days. Without it, ransom/corruption events are unrecoverable beyond on-demand backups.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-DDB-030",
+    "title": "DynamoDB Table {t}: Stream enabled",
+    "risk": "INFO",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "streams",
+    "description": "DynamoDB stream is enabled. Ensure consumer (Lambda / KCL) has appropriate IAM scope; streams carry full item data.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-DDB-040",
+    "title": "DynamoDB Table {t}: Deletion protection disabled",
+    "risk": "LOW",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "protection",
+    "description": "Deletion protection prevents accidental DropTable via IAM. Enable for any production / regulated table.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-DDB-050",
+    "title": "DynamoDB Table {t}: Resource policy grants Principal=*",
+    "risk": "CRITICAL",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "iam",
+    "description": "Resource-based policy allows any AWS principal. This effectively makes the table public to every AWS account if the Condition block doesn't restrict.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-MDB-019",
+    "title": "MongoDB WiredTiger Encryption-at-Rest NOT Enabled",
+    "risk": "HIGH",
+    "owasp": "A02:2021",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "SC-28",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "encryption",
+    "description": "MongoDB Enterprise supports WiredTiger native encryption via security.enableEncryption. Without it, all data files are stored unencrypted on disk. Compliance frameworks (HIPAA / PCI DSS 3.4) require at-rest encryption.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-MDB-020",
+    "title": "Database: MongoDB Non-system role(s) can read oplog.rs",
+    "risk": "HIGH",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "permissions",
+    "description": "Roles {danger} have access to local.oplog.rs. Oplog records every database mutation; access allows covert change-data-capture.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-MS-021-A",
+    "title": "MSSQL Always Encrypted IN USE \u2014 {len(ae_rows)} encrypted columns",
+    "risk": "INFO",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "crypto",
+    "description": "",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-MS-021-B",
+    "title": "Database: MSSQL {len(pii_rows)} PII-shaped column(s) NOT Always Encrypted",
+    "risk": "HIGH",
+    "owasp": "A02:2021",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "3.4.1",
+    "hipaa": "",
+    "nist": "SC-28",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "crypto",
+    "description": "Columns with PII-shaped names exist without Always Encrypted column encryption. PII / PCI scope columns should be encrypted at the column level so plaintext never traverses the network or sits on disk in plain form.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-MS-022",
+    "title": "MSSQL Server Audit NOT configured",
+    "risk": "HIGH",
+    "owasp": "A09:2021",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "10.2.1",
+    "hipaa": "",
+    "nist": "AU-2",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "logging",
+    "description": "No SQL Server Audit objects exist. Without server-level audit, DDL/DML and login events are unlogged. Compliance frameworks (PCI DSS 10.x, HIPAA 164.312(b)) require audit logging.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-MS-022-A",
+    "title": "MSSQL Audit '{r['name']}' destination is APPLICATION_LOG",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "logging",
+    "description": "Audit destination is the Windows Application Event Log \u2014 accessible to any local admin and easily rotated/cleared. Prefer SECURITY LOG or a remote FILE destination shipped to a SIEM.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-MS-022-B",
+    "title": "MSSQL Audit '{r['name']}' writes to LOCAL disk",
+    "risk": "LOW",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "logging",
+    "description": "Audit log file path is a local-only disk location. For tamper-evidence and central retention, ship to a SIEM-ingested UNC share or syslog forwarder.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-PG-018",
+    "title": "PostgreSQL pgaudit extension NOT installed",
+    "risk": "MEDIUM",
+    "owasp": "A09:2021",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "10.2.1",
+    "hipaa": "",
+    "nist": "AU-2",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "logging",
+    "description": "pgaudit provides session and object audit logging that meets PCI DSS 10.x and HIPAA audit requirements. log_statement='all' is too verbose for compliance use. Install: CREATE EXTENSION pgaudit;",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-PG-019",
+    "title": "PostgreSQL pgcrypto extension NOT installed",
+    "risk": "LOW",
+    "owasp": "A02:2021",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "SC-28",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "encryption",
+    "description": "pgcrypto provides column-level encryption + secure-random + hashing primitives. Without it, app-level encryption must be implemented elsewhere. Install with: CREATE EXTENSION pgcrypto;",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-PG-020",
+    "title": "PostgreSQL data_directory: {d}",
+    "risk": "INFO",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "config",
+    "description": "PostgreSQL data_directory is {d}. Verify on-host permissions: must be 0700 and owned by postgres. World/group-readable data dirs leak the on-disk files even when DB auth is enforced.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-RDS-000",
+    "title": "RDS DescribeDBInstances failed",
+    "risk": "INFO",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "inventory",
+    "description": "Could not enumerate instances: {exc}",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-RDS-001",
+    "title": "RDS inventory: {len(instances)} instances, {len(clusters)} clusters",
+    "risk": "INFO",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "inventory",
+    "description": "Discovered {len(instances)} DB instances and {len(clusters)} Aurora clusters in region {self.region}.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-RDS-020",
+    "title": "RDS instance {ident} is PubliclyAccessible",
+    "risk": "HIGH",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "instance",
+    "description": "DB endpoint is reachable from the public internet. Even with SG restrictions, this surface invites brute-force, version-exploit, and side-channel attacks against the engine.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-RDS-021",
+    "title": "RDS instance {ident}: storage NOT encrypted at rest",
+    "risk": "HIGH",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "instance",
+    "description": "StorageEncrypted=false \u2014 snapshots and underlying disks are unencrypted. Encryption cannot be enabled in-place; instance must be recreated from an encrypted snapshot copy.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-RDS-022",
+    "title": "RDS instance {ident}: automated backups DISABLED",
+    "risk": "HIGH",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "instance",
+    "description": "BackupRetentionPeriod=0 \u2014 automated backups are disabled. Recovery from ransom / accidental drop events is impossible without manual snapshots.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-RDS-023",
+    "title": "RDS instance {ident}: BackupRetentionPeriod={retention}d (<7)",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "instance",
+    "description": "BackupRetentionPeriod is set but below the 7-day minimum recommended for recovery from delayed-discovery incidents.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-RDS-024",
+    "title": "RDS instance {ident}: deletion protection disabled",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "instance",
+    "description": "Deletion protection prevents accidental DropTable / DeleteInstance via IAM. Enable for any production / regulated instance.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-RDS-025",
+    "title": "RDS instance {ident}: IAM database authentication not enabled",
+    "risk": "LOW",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "instance",
+    "description": "IAMDatabaseAuthenticationEnabled=false. IAM auth lets you grant DB access via IAM roles instead of long-lived passwords, simplifying credential rotation.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-RDS-026",
+    "title": "RDS instance {ident}: Performance Insights disabled",
+    "risk": "INFO",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "instance",
+    "description": "Performance Insights enables retrospective analysis of query load \u2014 useful for diagnosing suspicious query patterns.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-RDS-027",
+    "title": "RDS instance {ident}: no CloudWatch log exports configured",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "instance",
+    "description": "EnabledCloudwatchLogsExports is empty \u2014 DB logs are not shipped to CloudWatch. PCI DSS 10.x and HIPAA audit requirements typically require centralised log retention.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-RDS-028",
+    "title": "RDS instance {ident}: AutoMinorVersionUpgrade disabled",
+    "risk": "LOW",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "instance",
+    "description": "AutoMinorVersionUpgrade=false \u2014 minor patches that include CVE fixes will NOT auto-apply. Verify a monthly patch process is in place.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-RDS-040",
+    "title": "Aurora cluster {ident}: storage NOT encrypted at rest",
+    "risk": "HIGH",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "cluster",
+    "description": "Aurora cluster has StorageEncrypted=false. As with RDS instances, encryption cannot be enabled in-place.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-RDS-041",
+    "title": "Aurora cluster {ident}: BackupRetentionPeriod={retention}d (<7)",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "cluster",
+    "description": "See DB-RDS-023.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-RDS-042",
+    "title": "Aurora cluster {ident}: deletion protection disabled",
+    "risk": "MEDIUM",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "cluster",
+    "description": "See DB-RDS-024.",
+    "remediation": "",
+    "validation_required": false,
+    "validation_notes": ""
+  },
+  {
+    "id": "DB-RDS-050",
+    "title": "RDS snapshot {snap.get('DBSnapshotIdentifier')} NOT encrypted",
+    "risk": "HIGH",
+    "owasp": "",
+    "owasp_asvs": "",
+    "iso_27001": "",
+    "pci_dss": "",
+    "hipaa": "",
+    "nist": "",
+    "sources": [
+      "auger"
+    ],
+    "cves": [],
+    "phase": "snapshots",
+    "description": "Manual snapshot is unencrypted; if shared or copied across accounts, the underlying data is exposed.",
+    "remediation": "",
     "validation_required": false,
     "validation_notes": ""
   }
